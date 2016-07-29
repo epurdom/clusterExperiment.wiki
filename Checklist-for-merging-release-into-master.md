@@ -1,15 +1,17 @@
 # Basic steps:
 
-Using gitflow
-* make release branch from develop branch
+We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy:
+
+* Make release branch from develop branch with name corresponding to version
 * Make final changes/checks on release branch (see below)
-* Merge release into devel branch
-* In devel branch, merge with bioc 
-* If any changes from bioc, merge into release
-* Merge release into develop and master branch with tag giving version
+* Merge release into `devel` branch
+* In `devel` branch, merge with bioconductor version (see below)
+* If any changes result on `devel` from bioc, merge `devel` back into release
+* Merge release into develop and master branch using gitflow, and assign tag giving version
 * In git hub edit the release page
 
 ## To Do On Release Branch:
+The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
 * compile vignette
 * update NEWS 
