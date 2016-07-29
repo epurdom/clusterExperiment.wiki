@@ -1,14 +1,28 @@
-## Before merging release into master:
+# Basic steps:
+
+Using gitflow
+* make release branch from develop branch
+* Make final changes/checks on release branch (see below)
+* Merge release into devel branch
+* In devel branch, merge with bioc 
+* If any changes from bioc, merge into release
+* Merge release into develop and master branch with tag giving version
+* In git hub edit the release page
+
+## To Do On Release Branch:
 
 * compile vignette
 * update NEWS 
 * bump up version in DESCRIPTION
 * Run `document()` to make sure .Rmd files are up-to-date
 * merge in changes on svn devel branch (e.g. if bioconductor bumps up version in DESCRIPTION file )
+* Make sure no errors in TravisCI
+* Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises
+* Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed
 
-## Once merged into master:
 
-* in git hub edit the release page
+## To merge into bioc on devel branch:
+
 * **Davide/Elizabeth: add in updated git code**
 * cherry-pick commit to svn branch
 * push devel branch to svn
