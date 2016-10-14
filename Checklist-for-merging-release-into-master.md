@@ -40,7 +40,6 @@ If all entries are not the same, then there is clearly a problem. The results of
 #in vignette folder:
 rmarkdown::render("clusterExperimentTutorial.Rmd")
 </pre>
-* merge in changes on svn devel branch (e.g. if bioconductor bumps up version in DESCRIPTION file )
 
 
 ## To merge into bioc on devel branch:
