@@ -13,16 +13,16 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 ## To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
-* compile vignette:
-<pre>
-#in vignette folder:
-rmarkdown::render("clusterExperimentTutorial.Rmd")
-</pre>
 * update NEWS 
 * bump up version in DESCRIPTION
 * Run `document()` to make sure .Rmd files are up-to-date
 * Make sure no errors in TravisCI
 * Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises
+* Install release version of R and compile vignette:
+<pre>
+#in vignette folder:
+rmarkdown::render("clusterExperimentTutorial.Rmd")
+</pre>
 * Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed
 * merge in changes on svn devel branch (e.g. if bioconductor bumps up version in DESCRIPTION file )
 
