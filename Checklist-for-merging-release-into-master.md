@@ -21,8 +21,8 @@ The following checks and changes should be made on a release branch before mergi
 #in the tests/checkClusterMany folder:
 nohup RScript clusterManyTest.R releaseCheck
 </pre>
-* Make sure no errors in TravisCI
-* Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises
+* Push the above to git repository and make sure no errors in TravisCI
+* Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises (warnings not picked up by TravisCI)
 * Install release version of R and compile vignette:
 <pre>
 #in vignette folder:
