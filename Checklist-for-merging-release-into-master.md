@@ -21,6 +21,18 @@ The following checks and changes should be made on a release branch before mergi
 #in the tests/checkClusterMany folder:
 nohup RScript clusterManyTest.R releaseCheck
 </pre>
+(`releaseCheck` can be any tag desired). The output should be in releaseCheck_x.xx.x.Rout (where x.xx.x is the version number). At the top, look for text like the following:
+<pre>
+Results for test of 0.99.4 
+-------------------
+Running clusterMany...done.Current Version: 0.99.4 
+User-given tag: releaseCheck 
+Compare releaseCheck_0.99.4.txt to fixed version ( fixedClusterManyResult.txt ) :
+Are all entries the same?
+ Yes 
+-------------------
+</pre>
+If all entries are not the same, then there is clearly a problem. The results of the clustering with this version can be found in the file `releaseCheck_x.xx.x.txt` if that is helpful for debugging. Note that the above call uses `load_all` in `devtools`, rather than the installed library so as to be current to the existing code. 
 * Push the above to git repository and make sure no errors in TravisCI
 * Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises (warnings not picked up by TravisCI)
 * Install release version of R and compile vignette:
