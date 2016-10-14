@@ -4,7 +4,7 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 
 * Make release branch from develop branch with name corresponding to version
 * Make final changes/checks on release branch (see below)
-* Merge release into `devel` branch
+* Merge release into `devel` branch (or `devel` into release?)
 * In `devel` branch, merge with bioconductor version (see below)
 * If any changes result on `devel` from bioc, merge `devel` back into release
 * Merge release into develop and master branch using gitflow, and assign tag giving version
