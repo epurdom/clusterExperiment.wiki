@@ -15,7 +15,7 @@ The following checks and changes should be made on a release branch before mergi
 
 * update NEWS 
 * bump up version in DESCRIPTION (and in develop branch, start a xxx.xx-9001 version to match)
-* Run `document()` to make sure .Rmd files are up-to-date
+* Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
 * Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed
 * Make sure no errors in TravisCI
 * Run R CMD CHECK and R CMD BUILD and look at all NOTES to make sure no surprises
