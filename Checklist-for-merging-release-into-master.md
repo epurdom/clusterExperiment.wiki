@@ -13,7 +13,11 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 ## To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
-* compile vignette
+* compile vignette:
+<pre>
+#in vignette folder:
+rmarkdown::render("clusterExperimentTutorial.Rmd")
+</pre>
 * update NEWS 
 * bump up version in DESCRIPTION
 * Run `document()` to make sure .Rmd files are up-to-date
