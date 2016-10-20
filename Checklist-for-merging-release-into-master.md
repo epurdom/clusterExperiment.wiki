@@ -1,12 +1,21 @@
 # Basic steps:
 
-We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy:
+We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy (note, this assumes pushing to development branch of bioconductor, and not a bug fix on current release in bioconductor):
 
 * Make release branch from develop branch with name corresponding to version
 * Make final changes/checks on release branch (see below)
-* Merge release into `devel` branch (or `devel` into release?)
-* In `devel` branch, merge with bioconductor version (see below)
-* If any changes result on `devel` from bioc, merge `devel` back into release
+* In `devel` branch, pull from bioconductor version 
+<pre>
+git checkout devel
+git pull
+</pre>
+* In release update version so that after the bioconductor version (note: in step above, release version was before saw the changes in bioconductor, so version might be behind). 
+* Cherry pick from release to devel (https://www.bioconductor.org/developers/how-to/git-mirrors/)
+
+* If any conflicts result on `devel` (from changes in bioconductor, e.g. changing version), resolve conflicts
+* Update correct (final) version in `devel` and commit
+
+, merge `devel` back into release
 * Merge release into develop and master branch using gitflow, and assign tag giving version
 * In git hub edit the release page
 
