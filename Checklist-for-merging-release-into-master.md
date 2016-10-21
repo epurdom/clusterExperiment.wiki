@@ -5,15 +5,15 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 * Make release branch from develop branch with name corresponding to version
 * Make final changes/checks on release branch (see below)
 * Cherry pick from release to devel (see below)
-* Update correct (final) version in `devel` and commit
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version
 * In git hub edit the release page
+* In `develop` branch, start a xxx.xx-9001 version to match new version number
 
 ## To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
 * update NEWS 
-* bump up version in DESCRIPTION (and in develop branch, start a xxx.xx-9001 version to match). This should match what will go into bioConductor, not current trajectory. So if bioconductor has bumped up from 1.1.xx to 1.2.0, then release should be 1.2.1, not 1.1.78 or whatever. 
+* bump up version in DESCRIPTION. This should match what will go into bioConductor, not current trajectory. So if bioconductor has bumped up from 1.1.xx to 1.2.0, then release should be 1.2.1, not 1.1.78 or whatever. 
 * Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
 * Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed, e.g.
 <pre>
