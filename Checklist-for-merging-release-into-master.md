@@ -75,7 +75,7 @@ Possible problems:
 * Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
 * If conflict (probably in DESCRIPTION) then change the file. Then
 <pre>
-git add <file>
+git add DESCRIPTION
 git cherry-pick --continue
 </pre>
 
