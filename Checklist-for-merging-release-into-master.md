@@ -2,7 +2,7 @@
 
 We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy (note, this assumes pushing to development branch of bioconductor, and not a bug fix on current release in bioconductor):
 
-* Make release branch from develop branch with name corresponding to version
+* Make release branch from develop branch with name corresponding to version *that it will be in bioconductor*
 * Make final changes/checks on release branch (see below)
 * Cherry pick from release to devel (see below)
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version
