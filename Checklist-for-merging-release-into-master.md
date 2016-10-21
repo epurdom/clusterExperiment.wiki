@@ -4,27 +4,16 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 
 * Make release branch from develop branch with name corresponding to version
 * Make final changes/checks on release branch (see below)
-* In `devel` branch, pull from bioconductor version 
-<pre>
-git checkout devel
-git pull
-</pre>
-* Adapted from 
-* In release update version so that after the bioconductor version (note: in step above, release version was before saw the changes in bioconductor, so version might be behind). 
-* Cherry pick from release to devel (https://www.bioconductor.org/developers/how-to/git-mirrors/)
-
-* If any conflicts result on `devel` (from changes in bioconductor, e.g. changing version), resolve conflicts
+* Cherry pick from release to devel (see below)
 * Update correct (final) version in `devel` and commit
-
-, merge `devel` back into release
-* Merge release into develop and master branch using gitflow, and assign tag giving version
+* Merge release into `develop` and `master` branch using gitflow, and assign tag giving version
 * In git hub edit the release page
 
 ## To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
 * update NEWS 
-* bump up version in DESCRIPTION (and in develop branch, start a xxx.xx-9001 version to match)
+* bump up version in DESCRIPTION (and in develop branch, start a xxx.xx-9001 version to match). This should match what will go into bioConductor, not current trajectory. So if bioconductor has bumped up from 1.1.xx to 1.2.0, then release should be 1.2.1, not 1.1.78 or whatever. 
 * Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
 * Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed, e.g.
 <pre>
@@ -56,7 +45,10 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 
 Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
 <pre>
+#if not already set up on computer:
+bash update_remotes.sh
 git checkout devel
+git pull
 git cherry-pick AAA^..BBB
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
