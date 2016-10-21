@@ -9,6 +9,7 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 git checkout devel
 git pull
 </pre>
+* Adapted from 
 * In release update version so that after the bioconductor version (note: in step above, release version was before saw the changes in bioconductor, so version might be behind). 
 * Cherry pick from release to devel (https://www.bioconductor.org/developers/how-to/git-mirrors/)
 
@@ -53,9 +54,32 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 
 ## To merge into bioc on devel branch:
 
-* **Davide/Elizabeth: add in updated git code**
-* cherry-pick commit to svn branch
-* push devel branch to svn
+Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
+<pre>
+git checkout devel
+git cherry-pick AAA^..BBB
+# Fix any conflicts that arise, then run
+git cherry-pick --continue
+# both of these commands should now work without error
+git svn info
+git svn rebase
+
+# You should now be able to commit to SVN with
+git svn dcommit
+</pre>
+
+Possible problems: 
+* If one of the commits is a merge, it may be a problem (or may only be a problem if merge is first). Need to abort the cherry pick. 
+* AAA..BBB will NOT include AAA. Need to have AAA^
+* If not consecutive commits, then need to repeat this entire thing
+* Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
+* If conflict (probably in DESCRIPTION) then change the file. Then
+<pre>
+git add <file>
+git cherry-pick --continue
+</pre>
+
+## Setting up svn the first time:
 
 The first time the repository was linked to svn, the above git code was not used. Instead the following code was used to link up the svn devel branch to the existing master (as suggested by wjiang2 at fhcrc.org):
 
