@@ -46,7 +46,7 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
 <pre>
 #######
-#if not already set up on computer:
+#if not already set up on the git clone repository:
 curl -O https://raw.githubusercontent.com/Bioconductor/mirror/master/update_remotes.sh
 bash update_remotes.sh
 #######
