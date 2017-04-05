@@ -33,7 +33,7 @@ Are all entries the same?
 </pre>
 If all entries are not the same, then there is clearly a problem. The results of the clustering with this version can be found in the file `releaseCheck_x.xx.x.txt` if that is helpful for debugging. Note that the above call uses `load_all` in `devtools`, rather than the installed library so as to be current to the existing code. 
 * Push the above to git repository and make sure no errors in TravisCI
-* Run `R CMD BUILD` and `R CMD CHECK --as-cran` on the result of the build look at all NOTES/WARNINGS to make sure no surprises (i.e. not picked up by TravisCI)
+* Check the log of TravisCI to review WARNINGS or NOTES (which would not cause a failed result in TravisCI)
 * Install release version of R and compile vignette:
 <pre>
 #in vignette folder:
