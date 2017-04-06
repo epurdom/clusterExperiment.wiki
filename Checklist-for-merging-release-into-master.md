@@ -62,6 +62,8 @@ git checkout -b tempRelease release/x.x.x
 git rebase YYY
 </pre>
 
+There are likely to be conflicts (e.g. in NEWS) that need to be resolved. 
+
 Now you will cherry-pick those commits to the devel branch. Because we have linearized the history, this will now be (hopefully!) easy.
 
 The basic idea is:
