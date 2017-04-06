@@ -11,7 +11,7 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 
 Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
 
-## To Do On Release Branch:
+# To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
 * update NEWS 
@@ -43,7 +43,7 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 </pre>
 
 
-## To merge into bioc on devel branch:
+# To merge into bioc on devel branch:
 
 Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
 
@@ -57,7 +57,7 @@ bash update_remotes.sh
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
-### Simple update
+## Simple update
 
 If there has not been many changes since the last update to bioconductor the repository structure will probably be pretty linear since the commit that is shared. Specifically, you will see a merge from release (or master?) back into develop for any corrections that were made in release, and otherwise just a linear set of commits from that time period.
 
@@ -79,7 +79,7 @@ git add DESCRIPTION
 git cherry-pick --continue
 </pre> 
 
-However, cherry-pick does not like merges, and there will be a merge from the release into develop since the last bioconductor commit. So before doing the above, you need to carefully cherry-pick just that commit and indicate the parent you want to use. So if the result of that merge from release into develop is CCC,
+However, cherry-pick does not like merges, and there will be a merge from the release into develop since the last bioconductor commit. So before doing the above, you need to carefully cherry-pick just that commit and indicate the parent you want to use. Suppose that the result of the merge from release into develop was `CCC`. Then we cherry-pick just `CCC` and must indicate the parent of `CCC` for which we want to get the diff that will be added to devel.
 
 <pre>
 git cherry-pick -m X CCC
@@ -106,7 +106,11 @@ Then `1` refers to the first one listed and `2` refers to the second one listed.
 
 After you get past this merge, you should then be able to merge a series of commits using the `AAA..BBB` syntax, rather than individually as above.
 
-### What if there *IS* a lot of merging since the last bioconductor update?
+Note that if the only merge is the release into develop, and there were not changes in develop since the creation of the release branch, you may get some kind of error about this being an empty commit. Just follow the instructions to get it added. 
+
+If there were changes in develop since the creation of the release branch, you will need to cherry pick those into current devel branch before tackling a cherry-pick of this merge.  
+
+## What if there *IS* a lot of merging since the last bioconductor update?
 
 In principle you could slowly walk through the cherry pick one by one and indicate the right parent, I guess.
 
@@ -131,14 +135,14 @@ Because we have linearized the history, this will now be (hopefully!) easy.
 git cherry-pick -X theirs CCC..release/x.x.x
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
-<\pre>
+</pre>
 
 Because we've picked `-X theirs` conflicts are hopefully limited to deletions, as mentioned above. (Not sure why there should be conflicts, but experience says there will be).
 
 Possible problems: 
 * It is possible that there has been substantial development on the develop branch (or a feature branch) since making the release. You may have to be careful in using the `AAA..BBB` strategy to make sure you don't capture that. Cherry-picking might need to be done in batches to avoid those.
 
-### Committing to SVN
+## Committing to SVN
 
 Once you've done all of this, you should try to check that that there are no differences with the release branch (particularly since you are likely to have had conflicts to resolve along the way if there was a complicated history since the last release). When you are ready to move it over to the bioconductor SVN, type (in the devel branch):
 
@@ -147,7 +151,7 @@ git svn dcommit
 </pre>
 
 
-## Setting up svn the first time:
+# Setting up svn the first time:
 
 The first time the repository was linked to svn, the above git code was not used. Instead the following code was used to link up the svn devel branch to the existing master (as suggested by wjiang2 at fhcrc.org):
 
