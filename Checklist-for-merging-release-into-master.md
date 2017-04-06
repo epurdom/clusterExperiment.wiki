@@ -69,7 +69,7 @@ git pull
 git cherry-pick -X theirs AAA..BBB
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
-<\pre>
+</pre>
 
 Where AAA is the last *shared* commit (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` tells cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
 
