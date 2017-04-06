@@ -49,6 +49,7 @@ First you want to clone a new copy somewhere else, so that if (when!) you make m
 
 <pre>
 git clone git@github.com:epurdom/clusterExperiment.git
+cd clusterExperiment
 curl -O https://raw.githubusercontent.com/Bioconductor/mirror/master/update_remotes.sh
 bash update_remotes.sh
 </pre>
