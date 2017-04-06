@@ -44,12 +44,27 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 ## To merge into bioc on devel branch:
 
 Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
+
+First you want to clone a new copy somewhere else, so that if (when!) you make mistakes you can just delete it and try again:
+
 <pre>
-#######
-#if not already set up on the git clone repository:
+git clone git@github.com:epurdom/clusterExperiment.git
 curl -O https://raw.githubusercontent.com/Bioconductor/mirror/master/update_remotes.sh
 bash update_remotes.sh
-#######
+</pre>
+This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
+
+Now we create a temporary branch that will linearize the history from the last bioconductor commit and the end of the release. The new branch will be "tempRelease". If you want YYY through the end of "release/x.x.xx", you create a temporary branch where you will linearize the history between YYY and and the end of release
+
+<pre>
+git checkout -b tempRelease release/x.x.xx
+git rebase YYY
+</pre>
+
+Now you will cherry-pick those commits to the devel branch. Because we have linearized the history, this will now be (hopefully!) easy.
+
+The basic idea is:
+<pre>
 git checkout devel
 git pull
 git cherry-pick AAA^..BBB
