@@ -54,10 +54,11 @@ bash update_remotes.sh
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
-Now we create a temporary branch that will linearize the history from the last bioconductor commit and the end of the release. The new branch will be "tempRelease". If you want YYY through the end of "release/x.x.xx", you create a temporary branch where you will linearize the history between YYY and and the end of release
+Now we create a temporary branch that will linearize the history from the last bioconductor commit and the end of the release. The new branch will be "tempRelease". If you want YYY through the end of "release/x.x.x", you create a temporary branch where you will linearize the history between YYY and and the end of release
 
 <pre>
-git checkout -b tempRelease release/x.x.xx
+git checkout release/x.x.x
+git checkout -b tempRelease release/x.x.x
 git rebase YYY
 </pre>
 
