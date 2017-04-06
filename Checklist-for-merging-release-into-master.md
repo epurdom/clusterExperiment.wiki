@@ -9,6 +9,8 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 * In git hub edit the release page
 * In `develop` branch, start a xxx.xx-9001 version to match new version number
 
+Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
+
 ## To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
@@ -55,7 +57,64 @@ bash update_remotes.sh
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
-Now we create a temporary branch that will linearize the history from the last bioconductor commit and the end of the release. The new branch will be "tempRelease". If you want YYY through the end of "release/x.x.x", you create a temporary branch where you will linearize the history between YYY and and the end of release
+### Simple update
+
+If there has not been many changes since the last update to bioconductor the repository structure will probably be pretty linear since the commit that is shared. Specifically, you will see a merge from release (or master?) back into develop for any corrections that were made in release, and otherwise just a linear set of commits from that time period.
+
+The basic idea is to take the commits that have been added and cherry pick them to the devel branch (the conduit to the bioconductor svn):
+
+<pre>
+git checkout devel
+git pull
+git cherry-pick -X theirs AAA..BBB
+# Fix any conflicts that arise, then run
+git cherry-pick --continue
+<\pre>
+
+Where AAA is the last *shared* commit (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` tells cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
+
+If conflict (probably in DESCRIPTION) then change the file. Then
+<pre>
+git add DESCRIPTION
+git cherry-pick --continue
+</pre> 
+
+However, cherry-pick does not like merges, and there will be a merge from the release into develop since the last bioconductor commit. So before doing the above, you need to carefully cherry-pick just that commit and indicate the parent you want to use. So if the result of that merge from release into develop is CCC,
+
+<pre>
+git cherry-pick -m X CCC
+</pre>
+where `X` indicates which parent you want to take the diff from (cherry-pick just takes a diff and adds it to where you are). You want the parent to be the commit that is from release (and thus is the same as the bioconductor), not the commit that was on the develop. X can be either 1 or 2, indicating which parent. But which is 1 and which is 2? The following command will print out the parents of commit CCC
+
+<pre>
+git show --pretty=raw CCC
+</pre>
+
+ It could look something like this:
+<pre>
+commit 3575ca98a48c87728c1bf20a4ef073e624387029
+tree 5a93d86e4f813d58df0791b5ff77eddd37af516d
+parent 27d408084cf10cda86441b60d116967b00b67a88
+parent 10cb9ba33198172979044fbd0e26e04da06a0e1f
+author Elizabeth Purdom <epurdom@stat.berkeley.edu> 1477288005 -0700
+committer Elizabeth Purdom <epurdom@stat.berkeley.edu> 1477288005 -0700
+
+    Merge branch 'master' of github.com:epurdom/clusterExperiment into develop
+
+</pre>
+Then `1` refers to the first one listed and `2` refers to the second one listed.
+
+After you get past this merge, you should then be able to merge a series of commits using the `AAA..BBB` syntax, rather than individually as above.
+
+### What if there *IS* a lot of merging since the last bioconductor update?
+
+In principle you could slowly walk through the cherry pick one by one and indicate the right parent, I guess.
+
+But this trick from the answer of Daira Hopwood on stackoverflow (http://stackoverflow.com/questions/9229301/git-cherry-pick-says-38c74d-is-a-merge-but-no-m-option-was-given) seems to fix this problem. Basically you create a temporary branch that is a copy of the release, and then you linearize the history using `rebase` since the last bioconductor release. 
+
+First, it is best to follow the above step to get past that merge of the release with the develop (commit `CCC` above). So assume you've followed the above and cherry-picked `CCC` to `devel`, and now you want to cherry pick the next commit  (`YYY`) all the way up to the end, but this history involves merges in the develop branch.  
+
+First we create a temporary branch that will linearize the history from the last commit you cherry-picked into devel (`CCC`) and the end of the release. The new branch will be `tempRelease`. If you want YYY through the end of "release/x.x.x", you create a temporary branch where you will linearize the history between YYY and and the end of release
 
 <pre>
 git checkout release/x.x.x
@@ -63,35 +122,30 @@ git checkout -b tempRelease release/x.x.x
 git rebase YYY
 </pre>
 
-There are likely to be conflicts (e.g. in NEWS) that need to be resolved. But once you finish it, your history should be completely linear up to YYY
+There are likely to be conflicts that need to be resolved. But once you finish it, your history should be completely linear up to YYY. 
 
-Now you will cherry-pick those commits to the devel branch. Because we have linearized the history, this will now be (hopefully!) easy.
+Now you will cherry-pick those commits to the devel branch. 
 
-The basic idea is:
+Because we have linearized the history, this will now be (hopefully!) easy. 
 <pre>
-git checkout devel
-git pull
-git cherry-pick AAA^..BBB
+git cherry-pick -X theirs CCC..release/x.x.x
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
-# both of these commands should now work without error
-git svn info
-git svn rebase
+<\pre>
 
-# You should now be able to commit to SVN with
+Because we've picked `-X theirs` conflicts are hopefully limited to deletions, as mentioned above. (Not sure why there should be conflicts, but experience says there will be).
+
+Possible problems: 
+* It is possible that there has been substantial development on the develop branch (or a feature branch) since making the release. You may have to be careful in using the `AAA..BBB` strategy to make sure you don't capture that. Cherry-picking might need to be done in batches to avoid those.
+
+### Committing to SVN
+
+Once you've done all of this, you should try to check that that there are no differences with the release branch (particularly since you are likely to have had conflicts to resolve along the way if there was a complicated history since the last release). When you are ready to move it over to the bioconductor SVN, type (in the devel branch):
+
+<pre>
 git svn dcommit
 </pre>
 
-Possible problems: 
-* If one of the commits is a merge, it may be a problem (or may only be a problem if merge is first). Need to abort the cherry pick. 
-* AAA..BBB will NOT include AAA. Need to have AAA^
-* If not consecutive commits, then need to repeat this entire thing
-* Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
-* If conflict (probably in DESCRIPTION) then change the file. Then
-<pre>
-git add DESCRIPTION
-git cherry-pick --continue
-</pre>
 
 ## Setting up svn the first time:
 
