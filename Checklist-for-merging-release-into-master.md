@@ -150,6 +150,7 @@ Once you've done all of this, you should try to check that that there are no dif
 # both of these commands should now work without error
 git svn info
 git svn rebase
+#now commit
 git svn dcommit
 </pre>
 
