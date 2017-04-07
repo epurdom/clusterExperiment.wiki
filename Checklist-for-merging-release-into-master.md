@@ -147,6 +147,9 @@ Possible problems:
 Once you've done all of this, you should try to check that that there are no differences with the release branch (particularly since you are likely to have had conflicts to resolve along the way if there was a complicated history since the last release). When you are ready to move it over to the bioconductor SVN, type (in the devel branch):
 
 <pre>
+# both of these commands should now work without error
+git svn info
+git svn rebase
 git svn dcommit
 </pre>
 
