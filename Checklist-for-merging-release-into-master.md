@@ -66,12 +66,12 @@ The basic idea is to take the commits that have been added and cherry pick them 
 <pre>
 git checkout devel
 git pull
-git cherry-pick -X theirs AAA..BBB
+git cherry-pick AAA..BBB
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
 </pre>
 
-Where AAA is the last *shared* commit (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` tells cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
+Where AAA is the last *shared* commit (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` can be added to tell cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
 
 If conflict (probably in DESCRIPTION) then change the file. Then
 <pre>
@@ -132,15 +132,17 @@ Now you will cherry-pick those commits to the devel branch.
 
 Because we have linearized the history, this will now be (hopefully!) easy. 
 <pre>
-git cherry-pick -X theirs CCC..release/x.x.x
+git cherry-pick CCC..release/x.x.x
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
 </pre>
 
-Because we've picked `-X theirs` conflicts are hopefully limited to deletions, as mentioned above. (Not sure why there should be conflicts, but experience says there will be).
+In practice, you may need to cherry-pick a couple of commits to `devel` before you get to a convenient point where you have a nice branch structure to rebase. 
 
 Possible problems: 
-* It is possible that there has been substantial development on the develop branch (or a feature branch) since making the release. You may have to be careful in using the `AAA..BBB` strategy to make sure you don't capture that. Cherry-picking might need to be done in batches to avoid those.
+* It is possible that there has been substantial development on the develop branch (or a feature branch) since making the release. You may have to be careful in using the `AAA..BBB` strategy to make sure you don't capture that. Cherry-picking might need to be done in batches to avoid those (not sure).
+* You sometimes get empty commits because the commits have been already added (not sure why, probably misjudge where devel left off). Just follow the instructions to skip them.
+
 
 ## Committing to SVN
 
