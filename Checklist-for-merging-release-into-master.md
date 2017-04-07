@@ -79,18 +79,24 @@ git add DESCRIPTION
 git cherry-pick --continue
 </pre> 
 
-However, cherry-pick does not like merges, and there will be a merge from the release into develop since the last bioconductor commit. So before doing the above, you need to carefully cherry-pick just that commit and indicate the parent you want to use. Suppose that the result of the merge from release into develop was `CCC`. Then we cherry-pick just `CCC` and must indicate the parent of `CCC` for which we want to get the diff that will be added to devel.
+### Cherry-picking Merges
+
+However, cherry-pick does not like merges, but there is sure to be at least one merge (from the release into develop) since the last bioconductor commit. So if there is a merge, you should not include a merge in the range `AAA..BBB` given above. Instead, the merge should be cherry-pick'd in its own step, i.e. just that commit is cherry-picked, and you must indicate in the cherry-pick command which parent you want to use. 
+
+So suppose that the result of the merge from release into develop was commit `CCC` that you want to add. Then we cherry-pick just `CCC` and indicate the parent of `CCC`. This tells git which diff we want to use to paste onto `devel` when we cherry-pick  (cherry-pick just takes a diff and adds it to where you are). The syntax for this is:
 
 <pre>
 git cherry-pick -m X CCC
 </pre>
-where `X` indicates which parent you want to take the diff from (cherry-pick just takes a diff and adds it to where you are). You want the parent to be the commit that is from release (and thus is the same as the bioconductor), not the commit that was on the develop. X can be either 1 or 2, indicating which parent. But which is 1 and which is 2? The following command will print out the parents of commit CCC
+
+where `X` is either `1` or `2` and indicates which parent you want to take the diff from. You want the parent to be the commit that matches up with what is on the `devel` branch. But which is 1 and which is 2? The following command will print out the parents of commit CCC
 
 <pre>
 git show --pretty=raw CCC
 </pre>
 
  It could look something like this:
+
 <pre>
 commit 3575ca98a48c87728c1bf20a4ef073e624387029
 tree 5a93d86e4f813d58df0791b5ff77eddd37af516d
@@ -102,17 +108,15 @@ committer Elizabeth Purdom <epurdom@stat.berkeley.edu> 1477288005 -0700
     Merge branch 'master' of github.com:epurdom/clusterExperiment into develop
 
 </pre>
-Then `1` refers to the first one listed and `2` refers to the second one listed.
+Then `1` refers to the first parent listed and `2` refers to the second one listed.
 
-After you get past this merge, you should then be able to merge a series of commits using the `AAA..BBB` syntax, rather than individually as above.
+After you get past a merge, you should then be able to merge a series of commits using the `CCC..BBB` syntax again.
 
-Note that if the only merge is the release into develop, and there were not changes in develop since the creation of the release branch, you may get some kind of error about this being an empty commit. Just follow the instructions to get it added. 
-
-If there were changes in develop since the creation of the release branch, you will need to cherry pick those into current devel branch before tackling a cherry-pick of this merge.  
+Note that if the only merge is e.g. the release into develop, and there were not changes in develop since the creation of the release branch, you may get some kind of error about this being an empty commit. Just follow the instructions to get it added. 
 
 ## What if there *IS* a lot of merging since the last bioconductor update?
 
-In principle you could slowly walk through the cherry pick one by one and indicate the right parent, I guess.
+In principle you could slowly walk through the cherry pick one by one and indicate the right parent as above. And manually working through a large merge of branches (e.g. release and develop) is probably the best strategy. However, if there is fairly simple off branches that merged back in (or feature branches), this is really tedious.
 
 But this trick from the answer of Daira Hopwood on stackoverflow (http://stackoverflow.com/questions/9229301/git-cherry-pick-says-38c74d-is-a-merge-but-no-m-option-was-given) seems to fix this problem. Basically you create a temporary branch that is a copy of the release, and then you linearize the history using `rebase` since the last bioconductor release. 
 
