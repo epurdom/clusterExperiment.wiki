@@ -8,9 +8,11 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 * Add tag to the release commit that is the last one added to bioconductor devel branch.
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version. If this is being submitted *right* before a bioconductor update (i.e. less than 1 month) then bioconductor will bump up the number, so give the tag (and git release page) the number that it WILL be in the new bioconductor package so that they match. (of course the DESCRIPTION file is changed by bioconductor, so don't do it there).
 * In git hub edit the release page
-* In `develop` branch, start a xxx.xx-9001 version to match new version number
+* In `develop` branch, start a xxx.xx-9001 version to match new version number. See [here](https://www.bioconductor.org/developers/version-numbering/) for bioconductor rules for version numbers.
+
 
 Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
+
 
 # To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
