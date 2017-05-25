@@ -61,7 +61,7 @@ bash update_remotes.sh
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
 The basic steps for updating devel (the logic behind them is explained more after these bare-boned instructions):
-* Find the merge of the release into develop after the last bioconductor update. Call this `CCC`. One of the parents of `CCC` will be the commit from the release, call it `BBB`. `BBB` should also match the last commit on the devel branch. If not, you need to add any commits on the release that are missing from the bioconductor devel branch using the "Simple update" instructions below until `BBB` is on the devel branch.
+* Find the commit that was the merge of the old release into develop, i.e. the release that was used in previous bioconductor update. Call this `CCC`. One of the parents of `CCC` will be the commit from the old release, call it `BBB`. `BBB` should also match the last commit on the devel branch. If not, you need to add any commits made on the old release branch that are missing from the bioconductor devel branch using the "Simple update" instructions below until `BBB` is on the devel branch.
 * Now you need to cherry-pick `CCC` into the devel branch. Because it's a merge, you have to find out which parent of `CCC` is `BBB` (see "Cherry-picking Merges" below). You can do this by
 
 <pre>
@@ -74,7 +74,7 @@ git cherry-pick -m X CCC
 </pre>
 where X is either `1` or `2` as found above.
 * We assume that the next commit you want to add after `CCC`, say `DDD` is NOT a merge. If it is you should repeat the above, until you get to a non merge commit.
-* Now we will rebase the remaining history to make it linear (See the section below "Rebasing to linearize history" for more explanation). Checkout the release branch and create a copy of it
+* Now we will rebase the remaining history to make it linear (See the section below "Rebasing to linearize history" for more explanation). Checkout the *current* release branch that you want to update into bioconductor and create a copy of it
 <pre>
 git checkout release/x.x.x
 git checkout -b tempRelease release/x.x.x
