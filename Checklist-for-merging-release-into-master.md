@@ -60,11 +60,38 @@ bash update_remotes.sh
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
-## Simple update
+The basic steps for updating devel (the logic behind them is explained more after these bare-boned instructions):
+* Find the merge of the release into develop after the last bioconductor update. Call this `CCC`. One of the parents of `CCC` should match the last commit into the bioconductor `devel` branch, call it `BBB`. If not, you need to add any commits on the release that are missing from the bioconductor branch using the "Simple update" instructions below" until `BBB` is on the devel branch.
+* Now you need to cherry-pick `CCC` into the devel branch. Because it's a merge, you have to find out which parent of `CCC` is `BBB` (see "Cherry-picking Merges" below). You can do this by
 
-If there has not been many changes since the last update to bioconductor the repository structure will probably be pretty linear since the commit that is shared. Specifically, you will see a merge from release (or master?) back into develop for any corrections that were made in release, and otherwise just a linear set of commits from that time period.
+<pre>
+git show --pretty=raw CCC
+</pre>
 
-The basic idea is to take the commits that have been added and cherry pick them to the devel branch (the conduit to the bioconductor svn):
+The first parent listed is `1` and the second is `2`. When you figure out if `BBB` is `1` or `2` you then cherry pick `CCC` by
+<pre>
+git cherry-pick -m X CCC
+</pre>
+where X is either `1` or `2` as found above.
+* We assume that the next commit you want to add after `CCC`, say `DDD` is NOT a merge. If it is you should repeat the above, until you get to a non merge commit.
+* Now we will rebase the remaining history to make it linear (See the section below "Rebasing to linearize history" for more explanation). Checkout the release branch and create a copy of it
+<pre>
+git checkout release/x.x.x
+git checkout -b tempRelease release/x.x.x
+git rebase DDD
+</pre>
+You are likely to get conflicts in files like `NEWS` or `DESCRIPTION`. Follow the instructions for fixing the conflicts and keep moving. 
+* We will move back to the devel branch and cherry pick `DDD` from the `tempRelease` branch all the way to the end of `tempRelease` (Note we say `CCC` in our cherry pick, because sequences in github do NOT include the first indicated)
+<pre>
+git cherry-pick CCC..tempRelease
+# Fix any conflicts that arise, then run
+git cherry-pick --continue
+</pre>
+You are likely to still get conflicts in files like `NEWS` or `DESCRIPTION`. Follow the instructions for fixing the conflicts and keep moving. 
+
+## Simple cherry-pick
+
+The basic idea is to take the commits that have been added and cherry pick them to the devel branch (the conduit to the bioconductor svn). If all of the commits from `AAA` to `BBB` have been linear (no merges) you can do this by:
 
 <pre>
 git checkout devel
@@ -74,7 +101,7 @@ git cherry-pick AAA..BBB
 git cherry-pick --continue
 </pre>
 
-Where AAA is the last *shared* commit (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` can be added to tell cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
+Where AAA is the last *shared* commit between devel and the branch you are cherry-picking from (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` can be added to tell cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
 
 If conflict (probably in DESCRIPTION) then change the file. Then
 <pre>
@@ -84,7 +111,7 @@ git cherry-pick --continue
 
 ### Cherry-picking Merges
 
-However, cherry-pick does not like merges, but there is sure to be at least one merge (from the release into develop) since the last bioconductor commit. So if there is a merge, you should not include a merge in the range `AAA..BBB` given above. Instead, the merge should be cherry-pick'd in its own step, i.e. just that commit is cherry-picked, and you must indicate in the cherry-pick command which parent you want to use. 
+However, cherry-pick does not like merges. So if there is a merge, you should not include a merge in the range `AAA..BBB` given above. Instead, the merge should be cherry-pick'd in its own step, i.e. just that merge commit is cherry-picked. For cherry-picking a merge commit you must indicate in the cherry-pick command which parent you want to use. 
 
 So suppose that the result of the merge from release into develop was commit `CCC` that you want to add. Then we cherry-pick just `CCC` and indicate the parent of `CCC`. This tells git which diff we want to use to paste onto `devel` when we cherry-pick  (cherry-pick just takes a diff and adds it to where you are). The syntax for this is:
 
@@ -113,15 +140,15 @@ committer Elizabeth Purdom <epurdom@stat.berkeley.edu> 1477288005 -0700
 </pre>
 Then `1` refers to the first parent listed and `2` refers to the second one listed.
 
-After you get past a merge, you should then be able to merge a series of commits using the `CCC..BBB` syntax again.
+After you get past a merge, you should then be able to merge a series of commits using the `CCC..BBB` syntax again if needed.
 
 Note that if the only merge is e.g. the release into develop, and there were not changes in develop since the creation of the release branch, you may get some kind of error about this being an empty commit. Just follow the instructions to get it added. 
 
-## What if there *IS* a lot of merging since the last bioconductor update?
+## Rebasing to linearize history
 
 In principle you could slowly walk through the cherry pick one by one and indicate the right parent as above. And manually working through a large merge of branches (e.g. release and develop) is probably the best strategy. However, if there is fairly simple off branches that merged back in (or feature branches), this is really tedious.
 
-But this trick from the answer of Daira Hopwood on stackoverflow (http://stackoverflow.com/questions/9229301/git-cherry-pick-says-38c74d-is-a-merge-but-no-m-option-was-given) seems to fix this problem. Basically you create a temporary branch that is a copy of the release, and then you linearize the history using `rebase` since the last bioconductor release. 
+We follow this trick from the answer of Daira Hopwood on stackoverflow (http://stackoverflow.com/questions/9229301/git-cherry-pick-says-38c74d-is-a-merge-but-no-m-option-was-given) to fix this problem. Basically you create a temporary branch that is a copy of the release, and then you linearize the history using `rebase` since the last bioconductor release. 
 
 First, it is best to follow the above step to get past that merge of the release with the develop (commit `CCC` above). So assume you've followed the above and cherry-picked `CCC` to `devel`, and now you want to cherry pick the next commit  (`YYY`) all the way up to the end, but this history involves merges in the develop branch.  
 
@@ -139,7 +166,7 @@ Now you will cherry-pick those commits to the devel branch.
 
 Because we have linearized the history, this will now be (hopefully!) easy. 
 <pre>
-git cherry-pick CCC..release/x.x.x
+git cherry-pick CCC..tempRelease
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
 </pre>
