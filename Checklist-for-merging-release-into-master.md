@@ -61,7 +61,7 @@ bash update_remotes.sh
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
 The basic steps for updating devel (the logic behind them is explained more after these bare-boned instructions):
-* Find the merge of the release into develop after the last bioconductor update. Call this `CCC`. One of the parents of `CCC` should match the last commit into the bioconductor `devel` branch, call it `BBB`. If not, you need to add any commits on the release that are missing from the bioconductor branch using the "Simple update" instructions below" until `BBB` is on the devel branch.
+* Find the merge of the release into develop after the last bioconductor update. Call this `CCC`. One of the parents of `CCC` will be the commit from the release, call it `BBB`. `BBB` should also match the last commit on the devel branch. If not, you need to add any commits on the release that are missing from the bioconductor devel branch using the "Simple update" instructions below until `BBB` is on the devel branch.
 * Now you need to cherry-pick `CCC` into the devel branch. Because it's a merge, you have to find out which parent of `CCC` is `BBB` (see "Cherry-picking Merges" below). You can do this by
 
 <pre>
