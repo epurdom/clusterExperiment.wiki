@@ -88,6 +88,17 @@ git cherry-pick CCC..tempRelease
 git cherry-pick --continue
 </pre>
 You are likely to still get conflicts in files like `NEWS` or `DESCRIPTION`. Follow the instructions for fixing the conflicts and keep moving. 
+* check that that there are no differences with the release branch as possible
+* Check that these commands work with no error:
+<pre>
+# both of these commands should now work without error:
+git svn info
+git svn rebase
+</pre>
+* Commit to svn:
+<pre>
+git svn dcommit
+</pre>
 
 ## Simple cherry-pick
 
@@ -178,18 +189,7 @@ Possible problems:
 * You sometimes get empty commits because the commits have been already added (not sure why, probably misjudge where devel left off). Just follow the instructions to skip them.
 
 
-## Committing to SVN
 
-Once you've done all of this, you should try to check that that there are no differences with the release branch (particularly since you are likely to have had conflicts to resolve along the way if there was a complicated history since the last release). When you are ready to move it over to the bioconductor SVN, type (in the devel branch):
-
-<pre>
-# both of these commands should now work without error:
-git svn info
-git svn rebase
-# After running the above commands,
-# You should now be able to commit to SVN with
-git svn dcommit
-</pre>
 
 
 # Setting up svn the first time:
