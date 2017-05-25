@@ -93,7 +93,7 @@ You are likely to still get conflicts in files like `NEWS` or `DESCRIPTION`. Fol
 <pre>
 # both of these commands should now work without error:
 git svn info
-git svn rebase
+git svn --username=your.username rebase
 </pre>
 * Commit to svn:
 <pre>
