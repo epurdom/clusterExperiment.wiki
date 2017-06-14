@@ -57,11 +57,14 @@ git clone git@github.com:epurdom/clusterExperiment.git
 cd clusterExperiment
 curl -O https://raw.githubusercontent.com/Bioconductor/mirror/master/update_remotes.sh
 bash update_remotes.sh
-git checkout devel
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
 The basic steps for updating devel (the logic behind them is explained more after these bare-boned instructions):
+* Go to the release branch
+<pre>
+git checkout release/x.x.x
+</pre>
 * Find the commit that was the merge of the old release into develop, i.e. the release that was used in previous bioconductor update. Call this `CCC`. One of the parents of `CCC` will be the commit from the old release, call it `BBB`. `BBB` should also match the last commit on the devel branch. If not, you need to add any commits made on the old release branch that are missing from the bioconductor devel branch using the "Simple update" instructions below until `BBB` is on the devel branch.
 * Now you need to cherry-pick `CCC` into the devel branch. Because it's a merge, you have to find out which parent of `CCC` is `BBB` (see "Cherry-picking Merges" below). You can do this by
 
