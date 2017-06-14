@@ -86,6 +86,7 @@ git rebase DDD
 You are likely to get conflicts in files like `NEWS` or `DESCRIPTION`. Follow the instructions for fixing the conflicts and keep moving. 
 * We will move back to the devel branch and cherry pick `DDD` from the `tempRelease` branch all the way to the end of `tempRelease` (Note we say `CCC` in our cherry pick, because sequences in github do NOT include the first indicated)
 <pre>
+git checkout devel
 git cherry-pick CCC..tempRelease
 # Fix any conflicts that arise, then run
 git cherry-pick --continue
