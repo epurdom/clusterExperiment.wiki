@@ -2,23 +2,31 @@
 
 We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy (note, this assumes pushing to development branch of bioconductor, and not a bug fix on current release in bioconductor):
 
-* Make release branch from develop branch with name corresponding to version *that it will be in bioconductor*
+* Make release branch from develop branch with name of the release corresponding to the version it WILL be in bioconductor.
 * Make final changes/checks on release branch (see below)
 * Copy from release to bioconductor devel branch (see below)
 * Add tag to the release commit that is the last one added to bioconductor devel branch.
-* Merge release into `develop` and `master` branch using gitflow, and assign tag giving version. If this is being submitted *right* before a bioconductor update (i.e. less than 1 month) then bioconductor will bump up the number, so give the tag (and git release page) the number that it WILL be in the new bioconductor package so that they match. (of course the DESCRIPTION file is changed by bioconductor, so don't do it there).
+* If this is last update before bioconductor, update DESCRIPTION file to be the version bioconductor will bump it up to (see Versions below)
+* Merge release into `develop` and `master` branch using gitflow, and assign tag giving version.
 * In git hub edit the release page
-* In `develop` branch, start a xxx.xx-9001 version to match new version number. See [here](https://www.bioconductor.org/developers/version-numbering/) for bioconductor rules for version numbers.
-
+* In `develop` branch, start a xxx.xx-9001 version to match new version number. 
 
 Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
 
+
+## Version numbering
+
+See [here](https://www.bioconductor.org/developers/version-numbering/) for bioconductor rules for version numbers. If the version is `x.y.z`, then Bioconductor wants the development version to have `y` be odd. When they release a new bioconductor (roughly every 6 months) then `y` gets increased to the even (`y+1`). 
+
+If this update is being submitted *right* before a bioconductor update **and** is the last before the bioconductor update then bioconductor will bump up the number. So for all of these instructions make the release branch, the tag and git release page the number that it WILL be in the new bioconductor package so that they match. Of course the DESCRIPTION file is changed by bioconductor, so don't change it in the release/x.y.z DESCRIPTION file until *after* you port everything into bioconductor. Similarly, if bioconductor is about to bump up the number, you need to make the DESCRIPTION file in `develop` the 0th version of the next odd number (i.e. `x.(y+1).0-9001`). 
+
+If this update is the first since a bioconductor update, then bioconductor will have gone to `x.y.z` where `y` is even. So you need to check that it is the 0th version with `y` odd (i.e. `x.(y+1).0`). 
 
 # To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
 * update NEWS 
-* bump up version in DESCRIPTION. This should match what will go into bioConductor, not current trajectory. So if bioconductor has bumped up from 1.1.xx to 1.2.0, then release should be 1.2.1, not 1.1.78 or whatever. 
+* bump up version in DESCRIPTION. This should match what should go into bioConductor, not the version bioconductor will bump it up to. You should also check that bioconductor hasn't bumped up the version number in the last update (e.g. from 1.1.xx to 1.2.0). See version section above.  
 * Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
 * Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed, e.g.
 <pre>
