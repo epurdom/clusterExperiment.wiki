@@ -106,7 +106,17 @@ git svn dcommit
 
 ## Simple cherry-pick
 
-The basic idea is to take the commits that have been added and cherry pick them to the devel branch (the conduit to the bioconductor svn). If all of the commits from `AAA` to `BBB` have been linear (no merges) you can do this by:
+The basic idea is to take the commits that have been added and cherry pick them to the devel branch (the conduit to the bioconductor svn). 
+
+<pre>
+git checkout devel
+git pull
+git cherry-pick AAA
+# Fix any conflicts that arise, then run
+git cherry-pick --continue
+</pre>
+
+If all of the commits from `AAA` to `BBB` have been linear (no merges) you can grab a series of commits by:
 
 <pre>
 git checkout devel
@@ -116,15 +126,15 @@ git cherry-pick AAA..BBB
 git cherry-pick --continue
 </pre>
 
-Where AAA is the last *shared* commit between devel and the branch you are cherry-picking from (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` can be added to tell cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
+Note AAA is the last *shared* commit between devel and the branch you are cherry-picking from (Otherwise you can do AAA^ to indicate the first *non-shared* commit). `-X theirs` can be added to tell cherry-pick to prioritize the other branch in any conflicts (you still may get conflicts if there is a deleting of files).
 
-If conflict (probably in DESCRIPTION) then change the file. Then
+If there is a conflict (probably in DESCRIPTION) then change the file. Then
 <pre>
 git add DESCRIPTION
 git cherry-pick --continue
 </pre> 
 
-### Cherry-picking Merges
+## Cherry-picking Merges
 
 However, cherry-pick does not like merges. So if there is a merge, you should not include a merge in the range `AAA..BBB` given above. Instead, the merge should be cherry-pick'd in its own step, i.e. just that merge commit is cherry-picked. For cherry-picking a merge commit you must indicate in the cherry-pick command which parent you want to use. 
 
@@ -165,17 +175,17 @@ In principle you could slowly walk through the cherry pick one by one and indica
 
 We follow this trick from the answer of Daira Hopwood on stackoverflow (http://stackoverflow.com/questions/9229301/git-cherry-pick-says-38c74d-is-a-merge-but-no-m-option-was-given) to fix this problem. Basically you create a temporary branch that is a copy of the release, and then you linearize the history using `rebase` since the last bioconductor release. 
 
-First, it is best to follow the above step to get past that merge of the release with the develop (commit `CCC` above). So assume you've followed the above and cherry-picked `CCC` to `devel`, and now you want to cherry pick the next commit  (`YYY`) all the way up to the end, but this history involves merges in the develop branch.  
+First, it is best to follow the above step to get past that merge of the release with the develop (commit `CCC` above). So assume you've followed the above and cherry-picked `CCC` to `devel`, and now you want to cherry pick the next commit  (`DDD`) all the way up to the end, but this history involves merges in the develop branch.  
 
-First we create a temporary branch that will linearize the history from the last commit you cherry-picked into devel (`CCC`) and the end of the release. The new branch will be `tempRelease`. If you want YYY through the end of "release/x.x.x", you create a temporary branch where you will linearize the history between YYY and and the end of release
+First we create a temporary branch that will linearize the history from the last commit you cherry-picked into devel (`CCC`) and the end of the release. The new branch will be `tempRelease`. If you want DDD through the end of "release/x.x.x", you create a temporary branch where you will linearize the history between DDD and and the end of release
 
 <pre>
 git checkout release/x.x.x
 git checkout -b tempRelease release/x.x.x
-git rebase YYY
+git rebase DDD
 </pre>
 
-There are likely to be conflicts that need to be resolved. But once you finish it, your history should be completely linear up to YYY. 
+There are likely to be conflicts that need to be resolved. But once you finish it, your history should be completely linear up to `DDD`. 
 
 Now you will cherry-pick those commits to the devel branch. 
 
@@ -186,14 +196,9 @@ git cherry-pick CCC..tempRelease
 git cherry-pick --continue
 </pre>
 
-In practice, you may need to cherry-pick a couple of commits to `devel` before you get to a convenient point where you have a nice branch structure to rebase. 
+In practice, you may need to cherry-pick a couple of commits between `CCC` and `DDD` to `devel` before you get to a convenient point `DDD` where you have a non-merge commit to start your rebase from. (and adjust the `cherry-pick` command accordingly)
 
-Possible problems: 
-* It is possible that there has been substantial development on the develop branch (or a feature branch) since making the release. You may have to be careful in using the `AAA..BBB` strategy to make sure you don't capture that. Cherry-picking might need to be done in batches to avoid those (not sure).
-* You sometimes get empty commits because the commits have been already added (not sure why, probably misjudge where devel left off). Just follow the instructions to skip them.
-
-
-
+You sometimes get empty commits because the commits have been already added (not sure why, probably misjudge where devel left off). Just follow the instructions to skip them.
 
 
 # Setting up svn the first time:
