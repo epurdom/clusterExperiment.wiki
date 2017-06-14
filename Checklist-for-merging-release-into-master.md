@@ -57,6 +57,7 @@ git clone git@github.com:epurdom/clusterExperiment.git
 cd clusterExperiment
 curl -O https://raw.githubusercontent.com/Bioconductor/mirror/master/update_remotes.sh
 bash update_remotes.sh
+git checkout devel
 </pre>
 This creates a new copy and sets up the connection to the devel (Bioconductor) branch.
 
