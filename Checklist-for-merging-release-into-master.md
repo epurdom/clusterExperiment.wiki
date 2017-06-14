@@ -9,7 +9,7 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 * If this is last update before bioconductor, update DESCRIPTION file to be the version bioconductor will bump it up to (see Versions below)
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version.
 * In git hub edit the release page
-* In `develop` branch, start a xxx.xx-9001 version to match new version number. 
+* In `develop` branch, start a `x.y.z-9001` version to match new version number (but see versioning below if just before update of bioconductor). 
 
 Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
 
