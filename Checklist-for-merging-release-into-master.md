@@ -28,12 +28,14 @@ The following checks and changes should be made on a release branch before mergi
 * update NEWS 
 * bump up version in DESCRIPTION. This should match what should go into bioConductor, not the version bioconductor will bump it up to. You should also check that bioconductor hasn't bumped up the version number in the last update (e.g. from 1.1.xx to 1.2.0). See version section above.  
 * Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
-* Do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed, e.g.
+* If there are any changes in the clustering functions, do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed. This requires getting the `L5_sumExp.rda` file from the git repository using `git lfs`. 
 <pre>
 #in the tests/checkClusterMany folder:
 nohup RScript clusterManyTest.R releaseCheck
 </pre>
-(`releaseCheck` can be any tag desired). The output should be in `releaseCheck_x.xx.x.Rout` (where x.xx.x is the version number). At the top, look for text like the following:
+(`releaseCheck` can be any tag desired). If you get an error about `bad restore file magic number` in loading `L5_sumExp.rda` it probably means you only have the tag of that file, and haven't actually pulled it from `git lfs`.
+
+The output should be in `releaseCheck_x.xx.x.Rout` (where x.xx.x is the version number). At the top, look for text like the following:
 <pre>
 Results for test of 0.99.4 
 -------------------
