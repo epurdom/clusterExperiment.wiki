@@ -2,17 +2,15 @@
 
 We use gitflow to manage our branches, along with a devel branch for connecting to bioconductor. This implies all changes are done on the `develop` branch. When these changes are stable to make a new release, follow the following strategy (note, this assumes pushing to development branch of bioconductor, and not a bug fix on current release in bioconductor):
 
-* Make release branch from develop branch with name of the release corresponding to the version it WILL be in bioconductor.
+* Make release branch from develop branch with name of the release corresponding to the version (see Versions below).
 * Make final changes/checks on release branch (see below)
-* Copy from release to bioconductor devel branch (see below)
-* Add tag to the release commit that is the last one added to bioconductor devel branch.
-* If this is last update before bioconductor, update DESCRIPTION file to be the version bioconductor will bump it up to (see Versions below)
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version.
+* Pull any changes from bioconductor, deal with any possible conflicts in version numbering in DESCRIPTION file. 
+* Push master into the bioconductor master (see [here](https://master.bioconductor.org/developers/how-to/git/push-to-github-bioc/) ).
 * In git hub edit the release page with the NEWS information (under releases, go to tags and `Edit release notes`)
-* In `develop` branch, start a `x.y.z-9001` version to match new version number (but see versioning below if just before update of bioconductor). 
+* In `develop` branch, start a `x.y.z-9001` version to match new version number
 
-Best practice: no merges into release except for the creation, which is not merge. And no merges in master!
-
+**If this is an update right before Bioconductor release:**, Bioconductor will update the version number. So the release page, tag, and so forth should wait until bioconductor updates the version number upon release. After this happens, the steps on the release, etc. should be dealt with. 
 
 ## Version numbering
 
@@ -56,7 +54,9 @@ rmarkdown::render("clusterExperimentTutorial.Rmd")
 </pre>
 
 
-# To merge into bioc on devel branch:
+# To merge into bioc on devel branch (out-of-date):
+
+This material is no longer needed as bioconductor is no longer a svn respository. I have left it here for the information it contains.
 
 Adapted from https://www.bioconductor.org/developers/how-to/git-mirrors/
 
