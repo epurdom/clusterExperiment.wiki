@@ -25,7 +25,7 @@ The following checks and changes should be made on a release branch before mergi
 
 * update NEWS 
 * bump up version in DESCRIPTION. This should match what should go into bioConductor, not the version bioconductor will bump it up to. You should also check that bioconductor hasn't bumped up the version number in the last update (e.g. from 1.1.xx to 1.2.0). See version section above.  
-* Run `document()` to make sure .Rmd files are up-to-date. Sometimes this requires commenting out the classUnion definitions in AllClasses.R, which then needs to be uncommented after successful run of `document()`
+* Run `document()` to make sure .Rmd files are up-to-date. 
 * If there are any changes in the clustering functions, do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed. This requires getting the `L5_sumExp.rda` file from the git repository using `git lfs`. 
 <pre>
 #in the tests/checkClusterMany folder:
@@ -47,7 +47,7 @@ Are all entries the same?
 If all entries are not the same, then there is clearly a problem. The results of the clustering with this version can be found in the file `releaseCheck_x.xx.x.txt` if that is helpful for debugging. Note that the above call uses `load_all` in `devtools`, rather than the installed library so as to be current to the existing code. 
 * Push the above to git repository and make sure no errors in TravisCI
 * Check the log of TravisCI to review WARNINGS or NOTES (which would not cause a failed result in TravisCI)
-* Install release version of R and compile vignette:
+* Install release version of R and compile vignette (this makes sure that the .html file has the most recent package number in `sessionInfo`):
 <pre>
 #in vignette folder:
 rmarkdown::render("clusterExperimentTutorial.Rmd")
