@@ -23,6 +23,7 @@ If this update is the first since a bioconductor update, then bioconductor will 
 # To Do On Release Branch:
 The following checks and changes should be made on a release branch before merging into master or bioconductor:
 
+* If this is a new bioconductor release version, deal with defunct and deprecated functions (see [here](https://bioconductor.org/developers/how-to/deprecation/) )
 * update NEWS 
 * bump up version in DESCRIPTION. This should match what should go into bioConductor, not the version bioconductor will bump it up to. You should also check that bioconductor hasn't bumped up the version number in the last update (e.g. from 1.1.xx to 1.2.0). See version section above.  
 * Run `document()` to make sure .Rmd files are up-to-date. 
