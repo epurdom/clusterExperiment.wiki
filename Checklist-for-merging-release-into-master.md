@@ -26,7 +26,7 @@ The following checks and changes should be made on a release branch before mergi
 * If this is a new bioconductor release version, deal with defunct and deprecated functions (see [here](https://bioconductor.org/developers/how-to/deprecation/) )
 * update NEWS 
 * bump up version in DESCRIPTION. This should match what should go into bioConductor, not the version bioconductor will bump it up to. You should also check that bioconductor hasn't bumped up the version number in the last update (e.g. from 1.1.xx to 1.2.0). See version section above.  
-* Check the log of TravisCI to review WARNINGS or NOTES (which would not cause a failed result in TravisCI). Particularly check for documentation problems.
+* Check the log of TravisCI from `develop` branch to review WARNINGS or NOTES (which would not cause a failed result in TravisCI). Particularly check for documentation problems.
 * Run `document()` to make sure .Rmd files are up-to-date. 
 * If there are any changes in the clustering functions, do check on clusterMany under 'tests/checkClusterMany' to make sure clustering hasn't changed. This requires getting the `L5_sumExp.rda` file from the git repository using `git lfs`. 
 <pre>
@@ -47,7 +47,7 @@ Are all entries the same?
 -------------------
 </pre>
 If all entries are not the same, then there is clearly a problem. The results of the clustering with this version can be found in the file `releaseCheck_x.xx.x.txt` if that is helpful for debugging. Note that the above call uses `load_all` in `devtools`, rather than the installed library so as to be current to the existing code. 
-* Push the above to git repository and make sure no errors in TravisCI
+* Push the above to git repository and make sure no errors in TravisCI (and check warnings and notes again)
 
 
 # To merge into bioc on devel branch (out-of-date):
