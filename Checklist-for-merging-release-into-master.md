@@ -5,7 +5,7 @@ We use gitflow to manage our branches, along with a devel branch for connecting 
 * Make release branch from develop branch with name of the release corresponding to the version (see Versions below).
 * Make final changes/checks on release branch (see below)
 * Merge release into `develop` and `master` branch using gitflow, and assign tag giving version. 
-* Change the version of R release branch in .travisCI file back to match `master` or `develop`, even if no conflict is created.
+* Change the version of R version in travisCI config file back to match that of `master` or `develop`, even if no conflict is created.
 * Pull any changes from bioconductor, deal with any possible conflicts in version numbering in DESCRIPTION file. 
 * Push master into the bioconductor master (see [here](https://master.bioconductor.org/developers/how-to/git/push-to-github-bioc/) ).
 * In git hub edit the release page with the NEWS information (under releases, go to tags and `Edit release notes`)
